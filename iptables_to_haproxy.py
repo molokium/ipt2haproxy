@@ -19,7 +19,7 @@ OUTPUT -- written next to the input file (override with --outdir):
 
     haproxy-allow.lst   networks from ACCEPT rules      -> whitelist
     haproxy-block.lst   networks from DROP/REJECT rules -> blocklist
-    haproxy-snippet.cfg ready-to-paste haproxy.cfg snippet
+
 
   Each .lst file holds one IPv4/IPv6 address or CIDR network per line,
   de-duplicated, sorted, and by default merged into the smallest
@@ -303,14 +303,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         "# ----------------------------------------------------------------",
     ])
 
-    snippet_path = outdir / "haproxy-snippet.cfg"
-    with open(snippet_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.writelines(f"{s}\n" for s in snip)
 
     print()
     print("\n".join(snip))
     print()
-    print(f"Wrote {snippet_path}")
+
     return 0
 
 

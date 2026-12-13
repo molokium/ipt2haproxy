@@ -3,10 +3,9 @@ IPTABLES -> HAPROXY
 
 Files
   firewall.txt                 source list (iptables rules, e.g. an IP2Location country list)
-  iptables_to_haproxy.py       converter (writes the two files below)
+  iptables_to_haproxy.py       converter
   haproxy-allow.lst            generated: networks to allow (referenced by HAProxy)
-  haproxy-snippet.cfg          ready-to-paste haproxy.cfg lines
-  test_iptables_to_haproxy.py  QA suite (~15 s, offline) - must pass before deploying
+  test_iptables_to_haproxy.py  offline regression tests
 
 Generate / refresh the list
   1. save the new list over firewall.txt
